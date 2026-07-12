@@ -15,14 +15,14 @@ export function PromoBanner({ imageUrl }: { imageUrl?: string }) {
     <section data-reveal className="relative overflow-hidden bg-foreground text-background">
       <div className="grid lg:grid-cols-2">
         {/* Copy */}
-        <div className="relative z-10 flex flex-col items-start justify-center px-6 py-14 sm:px-10 sm:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2rem))]">
+        <div className="relative z-10 flex flex-col items-start justify-center px-6 py-20 sm:px-12 sm:py-28 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-background/55">
             {promo.badge}
           </span>
           <h2 className="m-0 mt-4 max-w-md [font-family:var(--font-display)] text-[clamp(1.9rem,4vw,3rem)] font-medium leading-[1.1]">
             {promo.title}
           </h2>
-          <p className="mt-4 max-w-sm leading-relaxed text-background/70">{promo.body}</p>
+          <p className="mt-4 max-w-md leading-relaxed text-background/70">{promo.body}</p>
 
           <Link
             href={promo.ctaHref}

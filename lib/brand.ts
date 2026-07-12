@@ -136,8 +136,8 @@ export interface Brand {
 
   // ─── Landing page sections ────────────────────────────────────
   landing: {
-    /** Full-bleed category tiles: the CTA shown under each tile's name. */
-    categories: { ctaLabel: string };
+    /** "Shop by category" tile grid. */
+    categories: { title: string };
     /** Featured product rail + link into the full marketplace. */
     featured: { eyebrow: string; title: string; ctaLabel: string; ctaHref: string };
     /** UGC / social-proof strip. */
@@ -223,7 +223,56 @@ export interface Brand {
   footer: {
     blurb: string;
     sitemap: BrandSitemapSection[];
+    /** Signup block in the footer's last column. */
+    newsletter: {
+      title: string;
+      body: string;
+      placeholder: string;
+      submitLabel: string;
+      successLabel: string;
+    };
     poweredBy?: { label: string; href: string };
+  };
+
+  // ─── Product card (grid) ──────────────────────────────────────
+  productCard: {
+    /** Inline size run offered on the card. Kept short so it never wraps in a
+     *  2-up mobile grid. */
+    sizes: string[];
+    addToCartLabel: string;
+    addedLabel: string;
+    selectSizeToast: string;
+  };
+
+  // ─── Product detail page ──────────────────────────────────────
+  pdp: {
+    sizeLabel: string;
+    sizeGuideLabel: string;
+    /** Chart shown in the size-guide modal. */
+    sizeGuide: {
+      title: string;
+      body: string;
+      columns: string[];
+      rows: string[][];
+      note: string;
+    };
+    /** Fallback size run, used when a product carries no real variants. */
+    sizes: string[];
+    quantityLabel: string;
+    addToCartLabel: string;
+    /** Bottom-sheet heading when a size still has to be chosen. */
+    selectSizeLabel: string;
+    wishlistLabel: string;
+    shareLabel: string;
+    shareCopiedLabel: string;
+    relatedTitle: string;
+  };
+
+  // ─── Journal (linked from the footer) ─────────────────────────
+  journal: {
+    eyebrow: string;
+    title: string;
+    body: string;
   };
 
   // ─── llms.txt summary (LLM-friendly site index) ───────────────
@@ -327,31 +376,28 @@ export const brand: Brand = {
   ],
 
   brandStrip: {
-    headline: "Hand-dyed in Accra — batik, adire, and tie-dye, made by our studio",
+    headline: "Handcrafted in Ghana — authentic batik and adire, made to last",
     brands: [
-      "Batik",
-      "Adire",
-      "Tie-dye",
-      "Indigo",
-      "Kente-trim",
-      "Ankara",
-      "Hand-sewn",
-      "Made in Ghana",
-      "Small-batch",
-      "Slow fashion",
+      "Handcrafted in Ghana",
+      "Limited Collections",
+      "Authentic Batik & Adire",
+      "Slow Fashion",
+      "Made to Last",
+      "Natural Fabrics",
+      "Modern African Elegance",
     ],
   },
 
   promo: {
     badge: "Limited · while stock lasts",
-    title: "The sale edit is live.",
-    body: "Marked-down batik and adire — dresses, skirts, rompers, and sets from GH₵100.",
+    title: "The Sale Edit Has Arrived.",
+    body: "Discover handpicked batik and adire pieces—now at exclusive prices for a limited time.",
     ctaLabel: "Shop the sale",
     ctaHref: "/collections/sale",
   },
 
   landing: {
-    categories: { ctaLabel: "Shop now" },
+    categories: { title: "Shop By Category" },
 
     featured: {
       eyebrow: "New in",
@@ -656,20 +702,79 @@ export const brand: Brand = {
 
   footer: {
     blurb:
-      "Hand-dyed batik and adire fashion, made in Accra. Flowy maxis, boubou tops, and easy rompers. Free Accra delivery over GH₵500, 14-day exchanges, and made-to-measure on request.",
+      "Hand-dyed batik and adire, made in Ghana. Flowy maxis, boubou tops, and easy rompers — cut in small batches, never mass-produced.",
     sitemap: [
       {
-        title: "Support",
+        title: "Shop",
         links: [
+          { label: "Dresses", href: "/categories/dresses" },
+          { label: "Skirts", href: "/categories/skirts" },
+          { label: "Rompers", href: "/categories/rompers" },
+        ],
+      },
+      {
+        title: "About",
+        links: [
+          { label: "Our Story", href: "/about" },
+          { label: "Journal", href: "/journal" },
           { label: "Contact", href: "/contact" },
-          { label: "Track an order", href: "/track-order" },
+        ],
+      },
+      {
+        title: "Help",
+        links: [
           { label: "Shipping", href: "/shipping" },
-          { label: "Returns & guarantee", href: "/returns" },
+          { label: "Returns", href: "/returns" },
           { label: "FAQ", href: "/faq" },
         ],
       },
     ],
+    newsletter: {
+      title: "Join our community.",
+      body: "New drops, restocks, and subscriber-only perks.",
+      placeholder: "Email address",
+      submitLabel: "Subscribe",
+      successLabel: "You're in — welcome.",
+    },
     poweredBy: { label: "Cimplify", href: "https://app.cimplify.io" },
+  },
+
+  productCard: {
+    sizes: ["S", "M", "L", "XL"],
+    addToCartLabel: "Add to Cart",
+    addedLabel: "Added to Cart",
+    selectSizeToast: "Please select a size.",
+  },
+
+  pdp: {
+    sizeLabel: "Size",
+    sizeGuideLabel: "Size Guide",
+    sizeGuide: {
+      title: "Size Guide",
+      body: "Find your perfect fit with our size guide.",
+      columns: ["Size", "UK", "Bust", "Waist", "Hips"],
+      rows: [
+        ["S", "8–10", "84–89 cm", "66–71 cm", "91–96 cm"],
+        ["M", "12", "90–95 cm", "72–77 cm", "97–102 cm"],
+        ["L", "14", "96–101 cm", "78–83 cm", "103–108 cm"],
+        ["XL", "16", "102–107 cm", "84–89 cm", "109–114 cm"],
+      ],
+      note: "All measurements are in centimeters (cm). Measurements may vary slightly by style.",
+    },
+    sizes: ["S", "M", "L", "XL"],
+    quantityLabel: "Quantity",
+    addToCartLabel: "Add to Cart",
+    selectSizeLabel: "Select a size",
+    wishlistLabel: "Add to Wishlist",
+    shareLabel: "Share",
+    shareCopiedLabel: "Link copied",
+    relatedTitle: "You may also like",
+  },
+
+  journal: {
+    eyebrow: "Journal",
+    title: "Stories from the dye table.",
+    body: "Notes on batik and adire, the artisans behind each print, and how a piece travels from wax to wardrobe. First entries landing soon.",
   },
 
   llms: {
